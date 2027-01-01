@@ -99,7 +99,7 @@ The TPU v1 is a useful scale reference: a 65,536-MAC 8-bit matrix unit with 28 M
 - **Licensing standard:** CERN-OHL v2 for hardware [S14]; MIT or Apache 2.0 for software, as most projects above use.
 - **Interface standards:** the RISC-V ISA for the host and control [S9]; a standard model format at the compiler input (*assessment*: ONNX is the obvious candidate; not yet verified against scientific users' needs).
 - **Governance (*assessment*):** a neutral foundation model (as RISC-V International, OpenHW/Eclipse and CHIPS Alliance do [S9][S22][S23]), with a technical steering committee, public roadmaps and an IP-contribution policy. A science-facing project could live inside an existing foundation rather than create a new one.
-- **Funding:** SwissChips: SERI plans CHF 26 million for chip design, with a further CHF 7.8 million from ETH Zurich, EPFL and CSEM [S16]. EU Chips Act (Regulation (EU) 2023/1781) with its design platform and pilot lines [S25] (Swiss eligibility depends on association status; to be checked). DARPA funded OpenROAD's start in 2018 [S11], a precedent for public money building open tools.
+- **Funding:** SwissChips: SERI plans CHF 26 million for chip design, with a further CHF 7.8 million from ETH Zurich, EPFL and CSEM [S16]. EU Chips Act (Regulation (EU) 2023/1781) with its design platform and pilot lines [S25] (Swiss eligibility depends on association status; to be checked). On 3 June 2026 the Commission proposed a "Chips Act 2.0" (COM(2026) 504) that would repeal and replace the 2023 Regulation while keeping its three-pillar structure; it is still in the ordinary legislative procedure, so the funding instruments may change [S28]. DARPA funded OpenROAD's start in 2018 [S11], a precedent for public money building open tools.
 
 ## 8. Roadmap from FPGA to silicon
 
@@ -154,5 +154,7 @@ The TPU v1 is a useful scale reference: a 65,536-MAC 8-bit matrix unit with 28 M
 - [S25] Regulation (EU) 2023/1781 (European Chips Act); Chips JU, *Chips for Europe Initiative*. https://eur-lex.europa.eu/eli/reg/2023/1781 · https://www.chips-ju.europa.eu/Chips-for-Europe
 - [S26] Tiny Tapeout, *Efabless shuts down – Tiny Tapeout will continue* (2025). https://tinytapeout.com/news/efabless-shutsdown/
 - [S27] EUROPRACTICE, *About us* (academic MPW prototyping and CAD access). https://www.europractice.stfc.ac.uk/about/about_us.html
+
+- [S28] European Commission, Proposal COM(2026) 504 final, *on a framework of measures for strengthening the Union's semiconductor ecosystem, repealing Regulation (EU) 2023/1781 (Chips Act 2.0)*, 3 June 2026, procedure 2026/0139(COD); European Parliament, Legislative Train, *Chips Act 2.0*. https://www.europarl.europa.eu/legislative-train/package-tech-sovereignty-package/file-chips-act-ii
 
 *Sources checked in January 2027. Project status (licences, shuttles, funding) changes quickly: re-check before quoting.*

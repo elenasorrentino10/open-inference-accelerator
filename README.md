@@ -24,7 +24,7 @@
 </details>
 
 ## Contents
-[Quick start](#quick-start) · [Challenge brief](#challenge-brief) · [Traceability](#traceability-what-the-challenge-asks--where-it-is-answered) · [How it works](#how-it-works) · [Results](#results) · [Policy brief](#policy-brief) · [Related work](#related-work) · [Limits](#limits) · [Roadmap](#roadmap) · [Licence](#licence)
+[Quick start](#quick-start) · [Challenge summary](#summary-of-the-challenge-paraphrased-from-the-challenge-card) · [Traceability](#traceability-what-the-challenge-asks--where-it-is-answered) · [How it works](#how-it-works) · [Results](#results) · [Policy brief](#policy-brief) · [Related work](#related-work) · [Limits](#limits) · [Roadmap](#roadmap) · [Licence](#licence)
 
 ## Quick start
 
@@ -48,38 +48,39 @@ assert (t.output == x.astype(np.int32) @ w.astype(np.int32)).all()          # bi
 print(t.load_cycles, t.compute_cycles)                                      # 8, 26  (= M + K + N - 2)
 ```
 
-## Challenge brief
+## Summary of the challenge (paraphrased from the challenge card)
 
 **Source:** Université de Genève, challenge *"Towards an Open Source GPU for Science"*, Geneva AI Hackathon, 2nd edition, Swiss {ai} Weeks, 25–27 September 2026, Campus Biotech / Giga Connectivity Centre, organised by Giga and Impact Hub Geneva ([event page](https://ai-weeks.ch/events/geneva-hackathon)).
-**Independent project, not affiliated with or submitted to the challenge.** No logos are used. The text below is a close English rendering of the challenge card; it will be replaced by the exact wording once checked against the card.
 
-> **Context.** GPUs have become critical scientific infrastructure, but they are proprietary and controlled by a few companies. Access is unequal, and closed hardware and software create risks for reproducibility.
->
-> **Approach.** Instead of replicating a full GPU, the goal is an accelerator for the **inference of already-trained models**.
->
-> **How might we** design an open-source accelerator that is accessible, reproducible and free from proprietary hardware?
->
-> **Desired outcome.** Not to beat commercial GPUs, but to make useful, inspectable and reproducible computation possible.
->
-> **Hackathon Questions**
-> 1. Which scientific applications would benefit most?
-> 2. What minimum features are needed?
-> 3. Which open-chip projects, architectures and toolchains already exist?
-> 4. How could a prototype be built on an FPGA?
-> 5. What are the technical, legal, financial and manufacturing barriers?
-> 6. Which organisations should be involved?
-> 7. What standards, governance and funding are needed?
-> 8. What is the roadmap from FPGA to silicon?
->
-> **Hackathon Outcomes**
-> - Arguments in favour
-> - A first credible target, with a demo
-> - Stakeholders and initiatives
-> - Barriers and solutions
-> - A roadmap for the AI for Good Global Summit (Geneva, 21–24 June 2027)
-> - A community on DoraHacks
->
-> *Teams foreseen: hardware, software and policy.*
+**Independent project, not affiliated with or submitted to the challenge.** No logos are used. The text below is **a paraphrase by the author** of the challenge card, not a quotation: it keeps the content and structure of the card in different words.
+
+**Context.** GPUs have become critical scientific infrastructure, but they are proprietary and controlled by a few companies. Access is unequal, and closed hardware and software create risks for reproducibility.
+
+**Approach.** Instead of replicating a full GPU, the goal is an accelerator for the **inference of already-trained models**.
+
+**How might we** design an open-source accelerator that is accessible, reproducible and free from proprietary hardware?
+
+**Desired outcome.** Not to beat commercial GPUs, but to make useful, inspectable and reproducible computation possible.
+
+**Hackathon Questions**
+1. Which scientific applications would benefit most?
+2. What minimum features are needed?
+3. Which open-chip projects, architectures and toolchains already exist?
+4. How could a prototype be built on an FPGA?
+5. What are the technical, legal, financial and manufacturing barriers?
+6. Which organisations should be involved?
+7. What standards, governance and funding are needed?
+8. What is the roadmap from FPGA to silicon?
+
+**Hackathon Outcomes**
+- Arguments in favour
+- A first credible target, with a demo
+- Stakeholders and initiatives
+- Barriers and solutions
+- A roadmap for the AI for Good Global Summit (Geneva, 21–24 June 2027)
+- A community on DoraHacks
+
+*Teams foreseen: hardware, software and policy.*
 
 ## Traceability: what the challenge asks → where it is answered
 
@@ -103,7 +104,7 @@ print(t.load_cycles, t.compute_cycles)                                      # 8,
 | Outcome: DoraHacks community | not applicable: the author did not take part in the hackathon | — | out of scope |
 | Hardware team | cycle-level model and architecture; no RTL | [`architecture.md`](docs/architecture.md) | partial |
 | Software team | quantization, tiling, reference runtime in Python | [`src/oia/`](src/oia) | partial (no compiler) |
-| Policy team | policy brief with 27 sources | [`policy.md`](docs/policy.md) | done |
+| Policy team | policy brief with 28 sources | [`policy.md`](docs/policy.md) | done |
 
 ## How it works
 
@@ -181,7 +182,7 @@ The 0.1-point accuracy gain of int8 is one test sample: noise, not an improvemen
 
 ## Policy brief
 
-[`docs/policy.md`](docs/policy.md) answers the eight Hackathon Questions with 27 numbered sources, and keeps facts apart from the author's assessment. In short:
+[`docs/policy.md`](docs/policy.md) answers the eight Hackathon Questions with 28 numbered sources, and keeps facts apart from the author's assessment. In short:
 
 - the compute gap between industry and academia is documented, and integer datapaths make results reproducible bit for bit;
 - inference needs a much smaller feature set than a GPU;
