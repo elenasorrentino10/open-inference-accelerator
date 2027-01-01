@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>open-inference-accelerator: how int8 inference runs on a systolic array</title>
+<style>
+  :root { --bg:#ffffff; --fg:#191919; --muted:#666666; --box:#f4f5f7; --line:#d0d4da; --on:#257de0; --onbg:#e8f1fc; --acc:#f47230; --idle:#e6e8eb; }
+  :root[data-theme="dark"] { --bg:#0d1117; --fg:#efefef; --muted:#9c9c9c; --box:#161b22; --line:#30363d; --on:#338ced; --onbg:#10243d; --acc:#e76624; --idle:#21262d; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  svg { display:block; }
+  .box rect.frame { fill:var(--box); stroke:var(--line); stroke-width:2; }
+  .box.on rect.frame { fill:var(--onbg); stroke:var(--on); stroke-width:3; }
+  .box.done rect.frame { stroke:var(--on); }
+  .box text { fill:var(--muted); }
+  .box.on text, .box.done text { fill:var(--fg); }
+  .box .num { font-weight:700; font-size:15px; }
+  .box .num-bg { fill:var(--line); }
+  .box.on .num-bg, .box.done .num-bg { fill:var(--on); }
+  .box .num-t { fill:var(--bg) !important; font-weight:700; font-size:14px; }
+  .box .title { font-weight:700; font-size:19px; }
+  .box .sub { font-size:14px; }
+  .arrow { stroke:var(--line); stroke-width:3; fill:none; marker-end:url(#head); }
+  .arrow.on { stroke:var(--on); marker-end:url(#headOn); }
+  #head path { fill:var(--line); }
+  #headOn path { fill:var(--on); }
+  .pe { fill:var(--idle); }
+  .pe.on { fill:var(--on); }
+  .caption { font-size:22px; font-weight:600; fill:var(--fg); }
+  .step { font-size:15px; fill:var(--muted); }
+  .h1 { font-size:26px; font-weight:800; fill:var(--fg); }
+  .h2 { font-size:15px; fill:var(--muted); }
+</style>
+</head>
+<body>
+<svg id="s" width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Eight-stage pipeline: trained float32 model, quantize to int8, tile, load weights, stream activations through a systolic array, accumulate in int32, requantize, check against NumPy.">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="headOn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <text class="h1" x="40" y="52">How an int8 inference accelerator runs a trained model</text>
+  <text class="h2" x="40" y="80">open-inference-accelerator · teaching simulator of a weight-stationary systolic array</text>
+  <g id="boxes"></g>
+  <g id="arrows"></g>
+  <g id="grid" transform="translate(0,0)"></g>
+  <rect x="40" y="560" width="1120" height="80" rx="14" fill="var(--box)" stroke="var(--line)"/>
+  <text id="step" class="step" x="64" y="590"></text>
+  <text id="cap" class="caption" x="64" y="620"></text>
+</svg>
+<script>
+const R = { sqnr: "40 dB", agree: "99.9%", util: "87%", acc: "97.6%" };
+const stages = [
+  ["Trained model", "float32 weights, frozen", "Start from a model that is already trained: the accelerator only runs inference."],
+  ["Quantize", "scale = max|x| / 127", "Calibrate a scale and map every weight and input to an 8-bit integer in [-127, 127]."],
+  ["Tile", "split W into 16x16 blocks", "Cut the weight matrix into tiles the size of the array; each tile runs on its own."],
+  ["Load weights", "stationary in the PEs", "Shift one row of weights per cycle into the grid. Weights stay put while data flows."],
+  ["Stream inputs", "diagonal wavefront", "Inputs enter from the left, one cycle late per row: a diagonal wavefront sweeps the grid."],
+  ["Accumulate", "int32 partial sums flow down", "Each PE multiplies int8 x int8 and adds to the int32 sum coming from above. No rounding."],
+  ["Requantize", "ReLU, int32 -> int8", "Scale the int32 result back to int8, apply ReLU, and feed the next layer."],
+  ["Check", "bit-exact vs NumPy", ""],
+];
+const W = 250, H = 150, X0 = 40, GAP = 40, Y1 = 120, Y2 = 360;
+const pos = i => i < 4 ? [X0 + i * (W + GAP), Y1] : [X0 + (7 - i) * (W + GAP), Y2];
+const svgNS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent, text) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+const boxes = document.getElementById("boxes"), arrows = document.getElementById("arrows");
+const gBoxes = stages.map((s, i) => {
+  const [x, y] = pos(i), g = el("g", { class: "box", transform: `translate(${x},${y})` }, boxes);
+  el("rect", { class: "frame", width: W, height: H, rx: 16 }, g);
+  el("circle", { class: "num-bg", cx: 30, cy: 32, r: 15 }, g);
+  el("text", { class: "num-t", x: 30, y: 37, "text-anchor": "middle" }, g, i + 1);
+  el("text", { class: "title", x: 56, y: 39 }, g, s[0]);
+  el("text", { class: "sub", x: 22, y: 76 }, g, s[1]);
+  if (i === 4) el("text", { class: "sub", x: 22, y: 100 }, g, "5x5 PEs shown");
+  return g;
+});
+const arrowEls = [];
+for (let i = 0; i < 7; i++) {
+  const [x, y] = pos(i), [x2, y2] = pos(i + 1);
+  let d;
+  if (i === 3) d = `M${x + W / 2},${y + H + 4} L${x2 + W / 2},${y2 - 8}`;
+  else if (i < 3) d = `M${x + W + 4},${y + H / 2} L${x2 - 8},${y2 + H / 2}`;
+  else d = `M${x - 4},${y + H / 2} L${x2 + W + 8},${y2 + H / 2}`;
+  arrowEls.push(el("path", { class: "arrow", d }, arrows));
+}
+// mini systolic grid inside stages 4-6 (drawn in box 5)
+const grid = document.getElementById("grid"), N = 5, CELL = 12;
+const [gx, gy] = pos(4), pes = [];
+for (let r = 0; r < N; r++) for (let c = 0; c < N; c++)
+  pes.push(el("rect", { class: "pe", x: gx + 160 + c * (CELL + 3), y: gy + 66 + r * (CELL + 3), width: CELL, height: CELL, rx: 3 }, grid));
+grid.style.display = "none";
+
+window.setResults = r => { Object.assign(R, r); };
+window.wave = t => { // t = cycle; PE(r,c) busy if 0 <= t - r - c < M (M = 6 input rows)
+  pes.forEach((p, k) => { const r = Math.floor(k / N), c = k % N, m = t - r - c; p.classList.toggle("on", m >= 0 && m < 6); });
+};
+window.show = (k, opts = {}) => { // k = index of active stage, -1 = none, 8 = all done
+  gBoxes.forEach((g, i) => { g.classList.toggle("on", i === k); g.classList.toggle("done", i < k); });
+  arrowEls.forEach((a, i) => a.classList.toggle("on", i < k));
+  grid.style.display = (k >= 3 && k <= 5) || k >= 8 ? "" : "none";
+  if (k === 3) wave(-1);
+  if (k >= 8) wave(6);
+  stages[7][2] = `Same bits as NumPy. Logit SQNR ${R.sqnr}, top-1 agreement ${R.agree} with float32, PE utilization ${R.util}.`;
+  const s = document.getElementById("step"), c = document.getElementById("cap");
+  if (k >= 0 && k < 8) { s.textContent = `Step ${k + 1} of 8`; c.textContent = stages[k][2]; }
+  else if (k >= 8) { s.textContent = "Whole pipeline"; c.textContent = opts.final ?? `int8 in, int32 inside, int8 out: ${R.acc} accuracy on synthetic spectra, checkable bit by bit.`; }
+  else { s.textContent = ""; c.textContent = ""; }
+};
+const q = new URLSearchParams(location.search);
+if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+show(q.has("step") ? Number(q.get("step")) : 8);
+</script>
+</body>
+</html>

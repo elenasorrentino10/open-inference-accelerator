@@ -1,0 +1,40 @@
+{
+  "seed": 42,
+  "array": "16x16 weight-stationary, int8 x int8 -> int32",
+  "test_samples": 1000,
+  "accuracy_float32": 0.975,
+  "accuracy_int8_per_tensor": 0.976,
+  "accuracy_int8_per_channel": 0.976,
+  "top1_agreement_int8_vs_float32": 0.999,
+  "logit_sqnr_db_per_tensor": 39.3692,
+  "logit_sqnr_db_per_channel": 40.2418,
+  "max_abs_logit_error": 0.9585,
+  "cycles": 10316,
+  "macs": 2304000,
+  "utilization": 0.8724,
+  "dram_bytes": 138304,
+  "weight_bytes_int8": 2304,
+  "weight_bytes_float32": 9216,
+  "roofline": {
+    "dense, batch 1": {
+      "intensity": 1.9845,
+      "ops_per_cycle": 16.4829,
+      "bound": "memory-bound"
+    },
+    "dense, batch 64": {
+      "intensity": 85.3333,
+      "ops_per_cycle": 348.3641,
+      "bound": "compute-bound"
+    },
+    "conv 3x3 via im2col": {
+      "intensity": 50.6715,
+      "ops_per_cycle": 492.5923,
+      "bound": "compute-bound"
+    },
+    "this MLP, batch 1000": {
+      "intensity": 41.7755,
+      "ops_per_cycle": 496.124,
+      "bound": "compute-bound"
+    }
+  }
+}

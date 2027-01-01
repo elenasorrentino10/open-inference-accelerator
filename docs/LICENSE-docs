@@ -1,0 +1,15 @@
+Documentation licence
+
+The written documentation in this folder (policy.md, architecture.md) and the
+figures in docs/img/ are (c) 2027 Elena Sorrentino and licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+You may share and adapt them for any purpose, provided you give appropriate
+credit, link to the licence and indicate if changes were made.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:         https://creativecommons.org/licenses/by/4.0/
+
+The source code of the repository (src/, tests/, demo/) is under the MIT
+licence in the LICENSE file at the root. Works cited in policy.md keep their
+own licences.
