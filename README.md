@@ -1,6 +1,6 @@
 # open-inference-accelerator
 
-[![status](https://img.shields.io/badge/status-v0.1%20under%20review-yellow)](#status)
+[![version](https://img.shields.io/badge/version-v0.1-blue)](#status)
 [![ci](https://github.com/elenasorrentino10/open-inference-accelerator/actions/workflows/ci.yml/badge.svg)](https://github.com/elenasorrentino10/open-inference-accelerator/actions/workflows/ci.yml)
 [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25871396.svg)](https://doi.org/10.5281/zenodo.25871396)
@@ -9,7 +9,7 @@
 **A teaching simulator of an int8 inference accelerator, plus a sourced policy brief on open hardware for science.** It follows the idea of the challenge *"Towards an Open Source GPU for Science"*: don't rebuild a GPU, build something small, open and checkable that runs **already-trained** models.
 
 <a id="status"></a>
-> **Status: v0.1, under review.** The simulator is complete and tested for this version; the policy brief is a first edition. Independent project, not affiliated with or submitted to the challenge.
+> **Status: v0.1.** Complete and tested for this version: simulator, figures and policy brief (first edition, sources checked January 2027). Next steps are listed in the [Roadmap](#roadmap-and-next-steps). Independent project, not affiliated with or submitted to the challenge.
 
 <p align="center">
   <img src="docs/img/demo.gif" width="900"
@@ -25,7 +25,7 @@
 </details>
 
 ## Contents
-[Quick start](#quick-start) · [Challenge summary](#summary-of-the-challenge-paraphrased-from-the-challenge-card) · [Traceability](#traceability-what-the-challenge-asks--where-it-is-answered) · [How it works](#how-it-works) · [Results](#results) · [Policy brief](#policy-brief) · [Related work](#related-work) · [Limits](#limits) · [Roadmap](#roadmap) · [How to cite](#how-to-cite) · [Licence](#licence)
+[Quick start](#quick-start) · [Challenge summary](#summary-of-the-challenge-paraphrased-from-the-challenge-card) · [Traceability](#traceability-what-the-challenge-asks--where-it-is-answered) · [How it works](#how-it-works) · [Results](#results) · [Policy brief](#policy-brief) · [Related work](#related-work) · [Limits](#limits) · [Roadmap](#roadmap-and-next-steps) · [How to cite](#how-to-cite) · [Licence](#licence)
 
 ## Quick start
 
@@ -216,12 +216,29 @@ The 0.1-point accuracy gain of int8 is one test sample: noise, not an improvemen
 - **No RTL, no FPGA, no compiler.** They are the next stages, listed below.
 - **Policy brief, first edition.** Sources were checked in January 2027; licences, shuttles and funding programmes change quickly.
 
-## Roadmap
+## Roadmap and next steps
 
-- [x] **v0.1** Cycle-level int8 systolic simulator, tiling and roofline, trained model on synthetic spectra, 18 tests, figures and GIF, policy brief with sources, CI
-- [ ] **v0.2** Verilog PE and array, simulated with Verilator + cocotb and checked bit-exact against v0.1 in CI (no board needed)
-- [ ] **v0.3** Open FPGA flow on an iCE40 or ECP5 board with Yosys + nextpnr (needs a board)
+- [x] **v0.1** Cycle-level int8 systolic simulator, tiling and roofline, trained model on synthetic spectra, 18 tests, figures and GIF, policy brief with sources, CI, Zenodo DOI
+- [ ] **v0.2** RTL of the datapath, verified against v0.1 (no board needed)
+- [ ] **v0.3** Open FPGA flow on a real board (needs a board)
 - [ ] later: ONNX import for a small operator set, asymmetric activations, per-access energy model
+
+### Next: v0.2, RTL verified against the simulator
+
+The v0.1 simulator becomes the **golden model**: it states, cycle by cycle, what the hardware must produce.
+
+- **Design:** a processing element (int8 × int8 multiply, int32 accumulate, pass-through registers) and a parameterised R × C weight-stationary array in Verilog.
+- **Verification:** Verilator runs the RTL; cocotb drives it from Python and compares every output with `oia.systolic` bit for bit, on directed cases (extreme values, 1×1, non-square tiles) and on constrained-random tiles.
+- **Cycle check:** the RTL must reproduce the v0.1 timing, `K` load cycles plus `M + K + N − 2` compute cycles per tile.
+- **CI:** the RTL tests run on every push next to the Python tests.
+- **Done when:** bit-exact and cycle-exact against v0.1 on all test tiles; then a `v0.2.0` release with its own DOI version.
+
+### After that: v0.3, a real FPGA
+
+- **Target:** a small Lattice board (iCE40 or ECP5), chosen because the whole flow is open source: Yosys for synthesis, nextpnr for place and route, IceStorm or Trellis for the bitstream, so the bitstream itself is reproducible.
+- **Scope:** a small array (for example 4 × 4 or 8 × 8, as the chip allows), weights and inputs loaded over a serial link from a host script, results read back and checked against v0.1.
+- **Report:** resources used, maximum clock frequency, cycles and throughput measured on the board against the model's predictions.
+- **Prerequisite:** buying a board; it starts only then.
 
 **Connection to [vibra](https://github.com/elenasorrentino10/vibra)** (predictive maintenance of motors, edge AI).
 - **What exists:** a shared concept. vibra needs int8 inference on a microcontroller next to the machine; this repo explains int8 quantization, how much accuracy it costs and why memory is usually the bottleneck.
