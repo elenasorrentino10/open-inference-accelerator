@@ -221,7 +221,10 @@ The 0.1-point accuracy gain of int8 is one test sample: noise, not an improvemen
 - [ ] **v0.3** Open FPGA flow on an iCE40 or ECP5 board with Yosys + nextpnr (needs a board)
 - [ ] later: ONNX import for a small operator set, asymmetric activations, per-access energy model
 
-**Connection to [vibra](https://github.com/elenasorrentino10/vibra).** vibra (predictive maintenance, edge AI) plans an int8 neural network on an ESP32 for its v0.3. This repository explains what such integer hardware does under the hood and why int8 costs almost no accuracy.
+**Connection to [vibra](https://github.com/elenasorrentino10/vibra)** (predictive maintenance of motors, edge AI).
+- **What exists:** a shared concept. vibra needs int8 inference on a microcontroller next to the machine; this repo explains int8 quantization, how much accuracy it costs and why memory is usually the bottleneck.
+- **What is planned:** vibra's v0.3 will quantize its int8 network with `oia.quant` and report the loss with the same metrics used here (accuracy, top-1 agreement, SQNR).
+- **What is not claimed:** vibra does not run on this accelerator. The ESP32 is a general-purpose microcontroller; the systolic array modelled here is the architecture of dedicated accelerators such as the TPU or Gemmini.
 
 ## Licence
 
