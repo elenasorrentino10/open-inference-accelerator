@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or the policy brief, please cite it as below."
+title: "open-inference-accelerator: a teaching simulator of an int8 systolic-array inference accelerator, with a policy brief on open hardware for science"
+type: software
+authors:
+  - family-names: Sorrentino
+    given-names: Elena
+version: 0.1.0
+date-released: 2027-01-01
+repository-code: "https://github.com/elenasorrentino10/open-inference-accelerator"
+url: "https://github.com/elenasorrentino10/open-inference-accelerator"
+license: MIT
+abstract: >-
+  Cycle-level, bit-exact simulator of a weight-stationary int8 systolic array
+  (quantization, tiling, roofline, a trained model run end to end in int8),
+  plus a sourced policy brief on an open inference accelerator for science.
+  Independent project, written in answer to the Université de Genève challenge
+  "Towards an Open Source GPU for Science" (Geneva AI Hackathon, Swiss {ai} Weeks,
+  September 2026); not affiliated with or submitted to the challenge.
+  Code under MIT; documentation and figures (docs/) under CC BY 4.0.
+keywords:
+  - hardware accelerator
+  - systolic array
+  - int8 quantization
+  - inference
+  - open hardware
+  - policy

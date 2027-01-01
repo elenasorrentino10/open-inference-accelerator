@@ -24,7 +24,7 @@
 </details>
 
 ## Contents
-[Quick start](#quick-start) · [Challenge summary](#summary-of-the-challenge-paraphrased-from-the-challenge-card) · [Traceability](#traceability-what-the-challenge-asks--where-it-is-answered) · [How it works](#how-it-works) · [Results](#results) · [Policy brief](#policy-brief) · [Related work](#related-work) · [Limits](#limits) · [Roadmap](#roadmap) · [Licence](#licence)
+[Quick start](#quick-start) · [Challenge summary](#summary-of-the-challenge-paraphrased-from-the-challenge-card) · [Traceability](#traceability-what-the-challenge-asks--where-it-is-answered) · [How it works](#how-it-works) · [Results](#results) · [Policy brief](#policy-brief) · [Related work](#related-work) · [Limits](#limits) · [Roadmap](#roadmap) · [How to cite](#how-to-cite) · [Licence](#licence)
 
 ## Quick start
 
@@ -226,6 +226,24 @@ The 0.1-point accuracy gain of int8 is one test sample: noise, not an improvemen
 - **What exists:** a shared concept. vibra needs int8 inference on a microcontroller next to the machine; this repo explains int8 quantization, how much accuracy it costs and why memory is usually the bottleneck.
 - **What is planned:** vibra's v0.3 will quantize its int8 network with `oia.quant` and report the loss with the same metrics used here (accuracy, top-1 agreement, SQNR).
 - **What is not claimed:** vibra does not run on this accelerator. The ESP32 is a general-purpose microcontroller; the systolic array modelled here is the architecture of dedicated accelerators such as the TPU or Gemmini.
+
+## How to cite
+
+If you reuse the simulator, the figures or the policy brief (for a talk, a report, a hackathon or a paper), please cite this repository. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX; the plain form is:
+
+> Sorrentino, E. (2027). *open-inference-accelerator* (Version 0.1.0) [Computer software]. https://github.com/elenasorrentino10/open-inference-accelerator
+
+```bibtex
+@software{sorrentino_open_inference_accelerator_2027,
+  author  = {Sorrentino, Elena},
+  title   = {open-inference-accelerator: a teaching simulator of an int8 systolic-array inference accelerator, with a policy brief on open hardware for science},
+  year    = {2027},
+  version = {0.1.0},
+  url     = {https://github.com/elenasorrentino10/open-inference-accelerator}
+}
+```
+
+The licences already require attribution: keep the MIT notice when you reuse code, and for the documentation and figures (CC BY 4.0) give credit, link the licence and say whether you changed anything.
 
 ## Licence
 
