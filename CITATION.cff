@@ -6,10 +6,18 @@ authors:
   - family-names: Sorrentino
     given-names: Elena
 version: 0.1.0
+doi: 10.5281/zenodo.25871396
 date-released: 2027-01-01
 repository-code: "https://github.com/elenasorrentino10/open-inference-accelerator"
 url: "https://github.com/elenasorrentino10/open-inference-accelerator"
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25871396
+    description: "Concept DOI: always resolves to the latest version"
+  - type: doi
+    value: 10.5281/zenodo.25871397
+    description: "DOI of version 0.1.0"
 abstract: >-
   Cycle-level, bit-exact simulator of a weight-stationary int8 systolic array
   (quantization, tiling, roofline, a trained model run end to end in int8),

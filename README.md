@@ -3,6 +3,7 @@
 [![status](https://img.shields.io/badge/status-v0.1%20under%20review-yellow)](#status)
 [![ci](https://github.com/elenasorrentino10/open-inference-accelerator/actions/workflows/ci.yml/badge.svg)](https://github.com/elenasorrentino10/open-inference-accelerator/actions/workflows/ci.yml)
 [![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25871396.svg)](https://doi.org/10.5281/zenodo.25871396)
 [![docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](docs/LICENSE-docs)
 
 **A teaching simulator of an int8 inference accelerator, plus a sourced policy brief on open hardware for science.** It follows the idea of the challenge *"Towards an Open Source GPU for Science"*: don't rebuild a GPU, build something small, open and checkable that runs **already-trained** models.
@@ -229,9 +230,9 @@ The 0.1-point accuracy gain of int8 is one test sample: noise, not an improvemen
 
 ## How to cite
 
-If you reuse the simulator, the figures or the policy brief (for a talk, a report, a hackathon or a paper), please cite this repository. GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX; the plain form is:
+If you reuse the simulator, the figures or the policy brief (for a talk, a report, a hackathon or a paper), please cite this repository. The work is archived on Zenodo with a permanent DOI: **[10.5281/zenodo.25871396](https://doi.org/10.5281/zenodo.25871396)** (all versions; version 0.1.0 is [10.5281/zenodo.25871397](https://doi.org/10.5281/zenodo.25871397)). GitHub's **"Cite this repository"** button (from [`CITATION.cff`](CITATION.cff)) gives APA and BibTeX; the plain form is:
 
-> Sorrentino, E. (2027). *open-inference-accelerator* (Version 0.1.0) [Computer software]. https://github.com/elenasorrentino10/open-inference-accelerator
+> Sorrentino, E. (2027). *open-inference-accelerator* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25871396
 
 ```bibtex
 @software{sorrentino_open_inference_accelerator_2027,
@@ -239,6 +240,8 @@ If you reuse the simulator, the figures or the policy brief (for a talk, a repor
   title   = {open-inference-accelerator: a teaching simulator of an int8 systolic-array inference accelerator, with a policy brief on open hardware for science},
   year    = {2027},
   version = {0.1.0},
+  doi     = {10.5281/zenodo.25871396},
+  publisher = {Zenodo},
   url     = {https://github.com/elenasorrentino10/open-inference-accelerator}
 }
 ```
