@@ -23,13 +23,14 @@ from .workloads import SEED, SHAPES, infer_int8, train  # noqa: E402
 OUT = Path(__file__).resolve().parents[2] / "docs"
 BYTES_PER_CYCLE = 16  # assumed DRAM bandwidth for the roofline (stated in the figure)
 
-# Sober palette shared by the author's repos: one accent (s[0]) for what the chart is about,
-# greys (s[1], s[2]) for the comparisons; light and dark steps.
+# Palette shared by the author's repos: one brand accent (s[0]) for what the chart is about,
+# greys (s[1], s[2]) for the comparisons; light and dark steps. No grey shares the accent's
+# luminance, so the highlight stays visible in greyscale and for colour-blind readers.
 THEMES = {
     "light": dict(bg="#ffffff", fg="#1f2328", muted="#6e7781", grid="#d0d7de", idle="#eaeef2",
-                  s=["#b35900", "#57606a", "#8c959f"]),
+                  s=["#12A594", "#57606a", "#c9d0d7"]),
     "dark": dict(bg="#0d1117", fg="#e6edf3", muted="#8d96a0", grid="#30363d", idle="#21262d",
-                 s=["#e0823a", "#adbac7", "#768390"]),
+                 s=["#7CC1BA", "#e6edf3", "#484f58"]),
 }
 
 

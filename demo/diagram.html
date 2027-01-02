@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>open-inference-accelerator: how int8 inference runs on a systolic array</title>
 <style>
-  :root { --bg:#ffffff; --fg:#1f2328; --muted:#6e7781; --box:#f6f8fa; --line:#d0d7de; --on:#b35900; --onbg:#fbefe4; --acc:#57606a; --idle:#eaeef2; }
-  :root[data-theme="dark"] { --bg:#0d1117; --fg:#e6edf3; --muted:#8d96a0; --box:#161b22; --line:#30363d; --on:#e0823a; --onbg:#3a2614; --acc:#adbac7; --idle:#21262d; }
+  :root { --bg:#ffffff; --fg:#1f2328; --muted:#6e7781; --box:#f6f8fa; --line:#d0d7de; --on:#12A594; --onbg:#e3f6f3; --numon:#1f2328; --acc:#57606a; --idle:#eaeef2; }
+  :root[data-theme="dark"] { --bg:#0d1117; --fg:#e6edf3; --muted:#8d96a0; --box:#161b22; --line:#30363d; --on:#7CC1BA; --onbg:#14302c; --numon:#0d1117; --acc:#adbac7; --idle:#21262d; }
   html, body { margin:0; background:var(--bg); color:var(--fg); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
   svg { display:block; }
   .box rect.frame { fill:var(--box); stroke:var(--line); stroke-width:2; }
@@ -17,6 +17,7 @@
   .box .num-bg { fill:var(--line); }
   .box.on .num-bg, .box.done .num-bg { fill:var(--on); }
   .box .num-t { fill:var(--bg) !important; font-weight:700; font-size:14px; }
+  .box.on .num-t, .box.done .num-t { fill:var(--numon) !important; }
   .box .title { font-weight:700; font-size:19px; }
   .box .sub { font-size:14px; }
   .arrow { stroke:var(--line); stroke-width:3; fill:none; marker-end:url(#head); }
