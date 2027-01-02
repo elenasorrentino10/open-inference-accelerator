@@ -6,7 +6,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25871396.svg)](https://doi.org/10.5281/zenodo.25871396)
 [![docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](docs/LICENSE-docs)
 
-**A teaching simulator of an int8 inference accelerator, plus a sourced policy brief on open hardware for science.** It follows the idea of the challenge *"Towards an Open Source GPU for Science"*: don't rebuild a GPU, build something small, open and checkable that runs **already-trained** models.
+**Simulates, cycle by cycle, an int8 accelerator running an already-trained model and checks it bit by bit against NumPy; plus a sourced policy brief on open hardware for science.** It follows the idea of the challenge *"Towards an Open Source GPU for Science"*: don't rebuild a GPU, build something small, open and checkable that runs **already-trained** models.
 
 <a id="status"></a>
 > **Status: v0.1.** Complete and tested for this version: simulator, figures and policy brief (first edition, sources checked January 2027). Next steps are listed in the [Roadmap](#roadmap-and-next-steps). Independent project, not affiliated with or submitted to the challenge.
@@ -155,7 +155,7 @@ The 0.1-point accuracy gain of int8 is one test sample: noise, not an improvemen
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/wavefront-dark.png">
-  <img src="docs/img/wavefront-light.png" width="900" alt="Four 8x8 grids of squares at cycles 3, 9, 15 and 23 of one tile. Busy PEs are blue. The busy region grows as a diagonal from the top-left corner (6 of 64 busy), fills most of the grid (58 of 64), then drains towards the bottom-right corner (10 of 64).">
+  <img src="docs/img/wavefront-light.png" width="900" alt="Four 8x8 grids of squares at cycles 3, 9, 15 and 23 of one tile. Busy PEs are filled in the accent colour. The busy region grows as a diagonal from the top-left corner (6 of 64 busy), fills most of the grid (58 of 64), then drains towards the bottom-right corner (10 of 64).">
 </picture>
 
 *The wavefront, straight from the simulator's registers: fill, steady state, drain.*

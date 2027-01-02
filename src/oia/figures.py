@@ -23,12 +23,13 @@ from .workloads import SEED, SHAPES, infer_int8, train  # noqa: E402
 OUT = Path(__file__).resolve().parents[2] / "docs"
 BYTES_PER_CYCLE = 16  # assumed DRAM bandwidth for the roofline (stated in the figure)
 
-# Validated categorical slots 1-3 (blue, orange, aqua), light and dark steps.
+# Sober palette shared by the author's repos: one accent (s[0]) for what the chart is about,
+# greys (s[1], s[2]) for the comparisons; light and dark steps.
 THEMES = {
-    "light": dict(bg="#ffffff", fg="#191919", muted="#666666", grid="#e5e5e5", idle="#eeeeee",
-                  s=["#257de0", "#f47230", "#00b894"]),
-    "dark": dict(bg="#0d1117", fg="#efefef", muted="#9c9c9c", grid="#30363d", idle="#21262d",
-                 s=["#338ced", "#e76624", "#00a888"]),
+    "light": dict(bg="#ffffff", fg="#1f2328", muted="#6e7781", grid="#d0d7de", idle="#eaeef2",
+                  s=["#b35900", "#57606a", "#8c959f"]),
+    "dark": dict(bg="#0d1117", fg="#e6edf3", muted="#8d96a0", grid="#30363d", idle="#21262d",
+                 s=["#e0823a", "#adbac7", "#768390"]),
 }
 
 
@@ -39,6 +40,7 @@ def _style(t):
         "axes.edgecolor": t["grid"], "axes.grid": True, "grid.color": t["grid"], "grid.linewidth": 0.6,
         "axes.spines.top": False, "axes.spines.right": False, "font.size": 10, "axes.titlesize": 11,
         "axes.titleweight": "bold", "legend.frameon": False, "lines.linewidth": 2,
+        "axes.titlelocation": "left", "font.family": ["Segoe UI", "DejaVu Sans"],
     })
 
 
@@ -68,15 +70,17 @@ def fig_utilization(t, ax):
     ms = np.unique(np.logspace(0, 10, 30, base=2).astype(int))
     rng = np.random.default_rng(SEED)
     w = rng.integers(-127, 128, (256, 256)).astype(np.int8)
-    for i, size in enumerate((8, 16, 32)):
+    colour = {8: t["s"][2], 16: t["s"][0], 32: t["s"][1]}  # accent on the 16x16 array used for the model
+    for size in (8, 16, 32):
         arr = SystolicArray(size, size)
         u = [gemm(rng.integers(-127, 128, (m, 256)).astype(np.int8), w, arr, simulate=False).utilization for m in ms]
-        ax.plot(ms, np.array(u) * 100, color=t["s"][i], label=f"{size}x{size} array")
+        ax.plot(ms, np.array(u) * 100, color=colour[size], label=f"{size}x{size} array",
+                linewidth=2.6 if size == 16 else 1.8)
     ax.set_xscale("log", base=2)
     ax.set_ylim(0, 100)
     ax.set_xlabel("rows streamed through the array (batch x tokens), K = N = 256")
     ax.set_ylabel("PE utilization, %")
-    ax.set_title("Bigger arrays need bigger batches to stay busy")
+    ax.set_title("Bigger arrays need bigger batches to stay busy: at batch 1 every array is under 7% busy")
     ax.legend(loc="upper left")
 
 
@@ -105,7 +109,9 @@ def fig_roofline(t, ax, arr):
     ax.set_yscale("log")
     ax.set_xlabel("arithmetic intensity, int8 ops per DRAM byte")
     ax.set_ylabel("ops per cycle")
-    ax.set_title(f"Roofline, {arr.rows}x{arr.cols} array, {BYTES_PER_CYCLE} B/cycle (assumed)")
+    ax.set_title(f"Batch-1 inference is starved; bigger batches and convolutions approach the compute roof\n"
+                 f"{arr.rows}x{arr.cols} array, {BYTES_PER_CYCLE} B/cycle DRAM bandwidth (assumed)",
+                 linespacing=1.5)
     return pts
 
 
@@ -115,10 +121,10 @@ def fig_quant(t, ax_bits, ax_hist, model, ref, r):
     bits = np.arange(3, 9)
     for i, (axis, lab) in enumerate(((None, "per-tensor scale"), (0, "per-channel scale"))):
         ax_bits.plot(bits, [quant.sqnr_db(w, quant.fake_quant(w, b, axis)) for b in bits], marker="o",
-                     markersize=7, color=t["s"][i], label=lab, markeredgecolor=t["bg"], markeredgewidth=2)
+                     markersize=7, color=t["s"][1 - i], label=lab, markeredgecolor=t["bg"], markeredgewidth=2)
     ax_bits.set_xlabel("bits per weight")
     ax_bits.set_ylabel("SQNR, dB (higher is better)")
-    ax_bits.set_title("Quantization noise: ~6 dB per bit")
+    ax_bits.set_title("~6 dB per bit; per-channel scales add 7-12 dB")
     ax_bits.legend(loc="upper left")
     err = (r.logits - ref).ravel()
     ax_hist.hist(err, bins=60, color=t["s"][0], edgecolor=t["bg"], linewidth=0.5)
@@ -168,7 +174,8 @@ def main() -> dict:
         _style(tk)
         fig, axes = plt.subplots(1, 4, figsize=(11, 3.4))
         fig_wavefront(tk, axes)
-        fig.suptitle("Weight-stationary wavefront on an 8x8 array (12 input rows)", fontweight="bold")
+        fig.suptitle("The wavefront enters diagonally, keeps most PEs busy, then drains "
+                     "(8x8 weight-stationary array, 12 input rows)", fontweight="bold", x=0.01, ha="left")
         save(fig, "wavefront", theme)
         fig, ax = plt.subplots(figsize=(7.5, 4.2))
         fig_utilization(tk, ax)
